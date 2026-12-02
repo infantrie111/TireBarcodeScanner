@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,56 +12,60 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --bg-page: #f4f6f9;
+      --bg-page: #f3f5f8;
       --bg-card: #ffffff;
       --text-main: #111827;
       --text-muted: #6b7280;
       --border: #e5e7eb;
       --dunlop-yellow: #ffd100;
       --dunlop-red: #e30613;
-      --dunlop-dark: #18181b;
+      --dunlop-dark: #14171f;
       --success: #16a34a;
       --danger: #dc2626;
-      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
       background-color: var(--bg-page);
       color: var(--text-main);
-      min-height: 100vh;
-      padding-bottom: 40px;
+      min-height: 100dvh;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
     }
 
     header {
-      background: var(--bg-card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 3px solid var(--dunlop-yellow);
-      padding: 12px 16px;
+      padding: 10px 14px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 40;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
     .header-inner {
-      max-width: 680px;
+      max-width: 520px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .dunlop-logo {
@@ -71,22 +75,30 @@
       justify-content: center;
       background: #ffffff;
       border: 1.5px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: 9px;
+      padding: 4px 7px;
       flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .title-group {
+      min-width: 0;
     }
 
     .title-group h1 {
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       color: var(--text-main);
       line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .title-group span {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--dunlop-red);
       display: block;
     }
@@ -94,33 +106,33 @@
     .btn-install {
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--dunlop-yellow);
       color: var(--dunlop-dark);
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(255, 209, 0, 0.4);
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(255, 209, 0, 0.45);
     }
 
     main {
-      max-width: 680px;
-      margin: 16px auto 0;
-      padding: 0 14px;
+      max-width: 520px;
+      margin: 12px auto 0;
+      padding: 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
     }
 
@@ -128,85 +140,255 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .badge {
       background: #f3f4f6;
       color: var(--text-main);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
 
-    .scanner-wrapper {
+    .badge.live {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    /* Mobile Viewport Camera Frame */
+    .scanner-viewport {
       position: relative;
       width: 100%;
-      background: #111827;
-      border-radius: 12px;
+      height: 370px;
+      background: #0f172a;
+      border-radius: 14px;
       overflow: hidden;
-      min-height: 270px;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    #reader {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #reader video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    /* Hide default html5-qrcode shaded box so camera is 100% transparent */
+    #reader__scan_region img,
+    #reader__dashboard {
+      display: none !important;
+    }
+
+    /* Dead-center idle state */
+    .scanner-idle {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.98) 100%);
+    }
+
+    .idle-icon-ring {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: rgba(255, 209, 0, 0.12);
+      border: 2px solid rgba(255, 209, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(255, 209, 0, 0.18);
+    }
+
+    .scanner-idle h3 {
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .scanner-idle p {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      max-width: 250px;
+    }
+
+    /* Transparent HUD overlay when camera is active */
+    .hud-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    #reader {
-      width: 100%;
+    .hud-overlay.active {
+      display: flex;
     }
 
-    #reader video {
-      object-fit: cover !important;
-      border-radius: 12px;
+    .scan-reticle {
+      position: relative;
+      width: 74%;
+      height: 46%;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
 
-    .scanner-placeholder {
-      text-align: center;
-      color: #d1d5db;
-      padding: 32px 16px;
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--dunlop-yellow);
+      border-style: solid;
     }
 
-    .scanner-placeholder p {
-      font-size: 0.85rem;
-      margin-top: 8px;
-      color: #9ca3af;
-    }
+    .corner.tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 14px; }
+    .corner.tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 14px; }
+    .corner.bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 14px; }
+    .corner.br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 14px; }
 
     .scan-laser {
-      display: none;
       position: absolute;
-      left: 12%;
-      right: 12%;
-      height: 2px;
+      left: 8%;
+      right: 8%;
+      height: 2.5px;
       background: var(--dunlop-red);
       box-shadow: 0 0 10px var(--dunlop-red), 0 0 4px var(--dunlop-yellow);
-      z-index: 10;
-      pointer-events: none;
-      animation: scanMove 2s infinite ease-in-out;
+      animation: laserSweep 2s infinite ease-in-out;
     }
 
-    @keyframes scanMove {
-      0%, 100% { top: 22%; }
-      50% { top: 78%; }
+    @keyframes laserSweep {
+      0%, 100% { top: 14%; }
+      50% { top: 86%; }
     }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .hud-hint {
       margin-top: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Translucent Floating Glass Controls inside Viewport Bottom */
+    .viewport-controls {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .zoom-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .zoom-pill input[type="range"] {
+      flex: 1;
+      accent-color: var(--dunlop-yellow);
+      height: 4px;
+    }
+
+    .glass-btn-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cam-glass {
+      background: rgba(255, 209, 0, 0.92);
+      color: var(--dunlop-dark);
+      border-color: rgba(255, 209, 0, 0.95);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-cam-glass.active {
+      background: rgba(220, 38, 38, 0.9);
+      color: #ffffff;
+      border-color: rgba(248, 113, 113, 0.6);
+    }
+
+    .btn-flash-glass {
+      background: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+    }
+
+    .btn-flash-glass.on {
+      background: rgba(255, 209, 0, 0.95);
+      color: var(--dunlop-dark);
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 209, 0, 0.65);
     }
 
     .btn {
@@ -215,83 +397,42 @@
       justify-content: center;
       gap: 7px;
       padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      border-radius: 11px;
+      font-size: 0.84rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-primary {
-      background: var(--dunlop-dark);
-      color: #ffffff;
-    }
-
-    .btn-primary.active {
-      background: var(--danger);
-    }
-
-    .btn-flash {
-      background: #f3f4f6;
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-flash.on {
-      background: var(--dunlop-yellow);
-      color: var(--dunlop-dark);
-      border-color: #eab308;
-      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.45);
-    }
-
     .btn-gallery {
       width: 100%;
-      margin-top: 8px;
-      background: #f9fafb;
+      margin-top: 10px;
+      background: #f8fafc;
       color: var(--text-main);
       border-color: var(--border);
-      font-size: 0.82rem;
-      padding: 9px 12px;
-    }
-
-    .zoom-box {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 8px 12px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .zoom-box input[type="range"] {
-      flex: 1;
-      accent-color: var(--dunlop-dark);
     }
 
     .manual-row {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
     }
 
     .input-field {
       flex: 1;
+      min-width: 0;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.86rem;
-      background: #f9fafb;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      background: #f8fafc;
       color: var(--text-main);
       outline: none;
     }
@@ -302,11 +443,13 @@
     }
 
     .btn-save-manual {
-      background: var(--dunlop-yellow);
-      color: var(--dunlop-dark);
+      background: var(--dunlop-dark);
+      color: #ffffff;
       padding: 10px 16px;
+      flex-shrink: 0;
     }
 
+    /* Last Scan Result Card */
     .last-result-card {
       border-left: 5px solid var(--success);
       display: none;
@@ -320,7 +463,7 @@
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 11px;
     }
 
     .last-code-text {
@@ -332,7 +475,7 @@
     }
 
     .last-meta {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: #15803d;
       margin-top: 2px;
     }
@@ -340,29 +483,26 @@
     .btn-copy-main {
       background: var(--success);
       color: #ffffff;
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 0.82rem;
       flex-shrink: 0;
     }
 
+    /* Saved Data List */
     .toolbar-actions {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .btn-sm {
-      padding: 8px 10px;
+      padding: 9px 10px;
       font-size: 0.78rem;
-      border-radius: 8px;
-      background: #f9fafb;
+      border-radius: 9px;
+      background: #f8fafc;
       color: var(--text-main);
       border: 1px solid var(--border);
-    }
-
-    .btn-sm:hover {
-      background: #f3f4f6;
     }
 
     .btn-danger-outline {
@@ -373,14 +513,14 @@
 
     .search-bar {
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 380px;
+      max-height: 360px;
       overflow-y: auto;
     }
 
@@ -391,7 +531,7 @@
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       background: #ffffff;
     }
 
@@ -402,14 +542,14 @@
 
     .item-code {
       font-family: "Courier New", Courier, monospace;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-main);
       word-break: break-all;
     }
 
     .item-sub {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 3px;
       display: flex;
@@ -436,10 +576,10 @@
     }
 
     .icon-btn {
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #f9fafb;
+      background: #f8fafc;
       color: var(--text-main);
       font-size: 0.76rem;
       font-weight: 700;
@@ -454,29 +594,123 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 12px;
+      padding: 26px 12px;
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
+    /* Permission Pop-up Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      border-top: 4px solid var(--dunlop-yellow);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #fef9c3;
+      color: #854d0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      border: 1px solid #fde047;
+    }
+
+    .modal-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-modal-allow {
+      width: 100%;
+      background: var(--dunlop-yellow);
+      color: var(--dunlop-dark);
+      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-modal-cancel {
+      width: 100%;
+      background: #f3f4f6;
+      color: var(--text-muted);
+      padding: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--dunlop-dark);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 100;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 209, 0, 0.4);
-      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 209, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -490,7 +724,7 @@
     <div class="header-inner">
       <div class="brand-left">
         <div class="dunlop-logo" aria-label="Dunlop Logo">
-          <svg width="64" height="30" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="58" height="26" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 10H98C128 10 144 24 140 44C136 63 116 74 86 74H12L22 10Z" fill="#FFD100"/>
             <path d="M36 18H94C116 18 128 28 125 43C122 57 107 65 85 65H28L36 18Z" fill="#E30613"/>
             <path d="M56 29H88C100 29 107 34 105 43C103 51 95 55 83 55H52L56 29Z" fill="#FFFFFF"/>
@@ -498,7 +732,7 @@
             <path d="M8 38L43 38L41 46L6 46L8 38Z" fill="#E30613"/>
             <path d="M4 54L40 54L38 62L2 62L4 54Z" fill="#E30613"/>
           </svg>
-          <span style="font-size: 9px; font-weight: 900; letter-spacing: 1.4px; color: #111827; margin-top: -2px;">DUNLOP</span>
+          <span style="font-size: 8.5px; font-weight: 900; letter-spacing: 1.4px; color: #111827; margin-top: -1px;">DUNLOP</span>
         </div>
         <div class="title-group">
           <h1>TIRE BARCODE SCANNER</h1>
@@ -506,12 +740,12 @@
         </div>
       </div>
       <button id="installBtn" class="btn-install">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        Install App
+        Install
       </button>
     </div>
   </header>
@@ -520,44 +754,73 @@
     <section class="card">
       <div class="card-header">
         <div class="card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
             <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
             <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
             <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
             <line x1="7" y1="12" x2="17" y2="12"/>
           </svg>
-          Kamera Pemindai Barcode
+          Scanner Kamera HP
         </div>
         <span id="camStatusBadge" class="badge">Siap</span>
       </div>
 
-      <div class="scanner-wrapper">
-        <div id="scanLaser" class="scan-laser"></div>
-        <div id="scannerPlaceholder" class="scanner-placeholder">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffd100" stroke-width="1.8">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
-          </svg>
-          <p>Tekan <strong>Mulai Scan</strong> dan arahkan kamera ke barcode ban</p>
-        </div>
+      <div class="scanner-viewport">
         <div id="reader"></div>
-      </div>
 
-      <div class="controls-grid">
-        <button id="toggleCamBtn" class="btn btn-primary">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-          <span id="toggleCamText">Mulai Scan</span>
-        </button>
+        <!-- Centered Idle Overlay -->
+        <div id="scannerIdle" class="scanner-idle">
+          <div class="idle-icon-ring">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffd100" stroke-width="2">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <rect x="7" y="8" width="10" height="8" rx="1.5"/>
+              <line x1="4" y1="12" x2="20" y2="12" stroke="#e30613" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Kamera Belum Aktif</h3>
+          <p>Ketuk <strong>Mulai Scan</strong> di bawah untuk mengizinkan kamera &amp; memindai barcode ban</p>
+        </div>
 
-        <button id="torchBtn" class="btn btn-flash">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg>
-          <span id="torchText">Senter: OFF</span>
-        </button>
+        <!-- Transparent Camera Viewfinder HUD -->
+        <div id="hudOverlay" class="hud-overlay">
+          <div class="scan-reticle">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-laser"></div>
+          </div>
+          <div class="hud-hint">Posisikan barcode ban di dalam kotak</div>
+        </div>
+
+        <!-- Translucent Floating Controls on Camera -->
+        <div class="viewport-controls">
+          <div id="zoomBox" class="zoom-pill">
+            <span>Zoom</span>
+            <input id="zoomSlider" type="range" min="1" max="4" step="0.1" value="1">
+            <span id="zoomValue">1.0x</span>
+          </div>
+
+          <div class="glass-btn-row">
+            <button id="toggleCamBtn" class="glass-btn btn-cam-glass">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span id="toggleCamText">Mulai Scan</span>
+            </button>
+
+            <button id="torchBtn" class="glass-btn btn-flash-glass">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span id="torchText">Senter: OFF</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <button id="scanImageBtn" class="btn btn-gallery">
@@ -571,14 +834,8 @@
       <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
       <div id="fileReaderHidden" style="display: none;"></div>
 
-      <div id="zoomBox" class="zoom-box">
-        <span>Zoom</span>
-        <input id="zoomSlider" type="range" min="1" max="4" step="0.1" value="1">
-        <span id="zoomValue">1.0x</span>
-      </div>
-
       <div class="manual-row">
-        <input id="manualInput" type="text" class="input-field" placeholder="Input manual kode barcode ban (misal: 24443151)...">
+        <input id="manualInput" type="text" class="input-field" placeholder="Input manual kode ban (misal: 24443151)...">
         <button id="manualSaveBtn" class="btn btn-save-manual">Simpan</button>
       </div>
     </section>
@@ -620,35 +877,58 @@
     </section>
   </main>
 
+  <!-- Permission Pop-up Modal -->
+  <div id="permModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <svg id="modalSvgIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+      </div>
+      <h3 id="modalTitle">Izinkan Akses Kamera</h3>
+      <p id="modalDesc">Aplikasi membutuhkan izin kamera belakang HP untuk memindai barcode ban dan mengaktifkan lampu senter (flash).</p>
+      <div class="modal-actions">
+        <button id="modalConfirmBtn" class="btn-modal-allow">Izinkan Kamera Sekarang</button>
+        <button id="modalCancelBtn" class="btn-modal-cancel">Batal</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
-    const manifestData = {
-      name: "TIRE BARCODE SCANNER by Aufa R",
-      short_name: "Tire Scanner",
-      description: "Barcode Scanner Ban Dunlop by Aufa R",
-      start_url: window.location.href,
-      display: "standalone",
-      background_color: "#f4f6f9",
-      theme_color: "#ffffff",
-      orientation: "portrait",
-      icons: [
-        {
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Cpath d='M36 44H112C142 44 158 58 154 78C150 97 130 108 100 108H26L36 44Z' fill='%23FFD100'/%3E%3Cpath d='M50 52H108C130 52 142 62 139 77C136 91 121 99 99 99H42L50 52Z' fill='%23E30613'/%3E%3Cpath d='M70 63H102C114 63 121 68 119 77C117 85 109 89 97 89H66L70 63Z' fill='%23FFFFFF'/%3E%3Ctext x='96' y='152' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='26'%3ESCANNER%3C/text%3E%3C/svg%3E",
-          sizes: "192x192",
-          type: "image/svg+xml"
-        },
-        {
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23111827'/%3E%3Cpath d='M96 118H298C378 118 421 155 410 208C400 258 346 288 266 288H69L96 118Z' fill='%23FFD100'/%3E%3Cpath d='M133 139H288C346 139 378 165 370 205C362 242 322 264 264 264H112L133 139Z' fill='%23E30613'/%3E%3Cpath d='M186 168H272C304 168 322 181 317 205C312 226 290 237 258 237H176L186 168Z' fill='%23FFFFFF'/%3E%3Ctext x='256' y='405' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='68'%3ESCANNER%3C/text%3E%3C/svg%3E",
-          sizes: "512x512",
-          type: "image/svg+xml"
-        }
-      ]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-    document.getElementById('pwaManifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+    (function setupManifest() {
+      try {
+        const manifestData = {
+          name: "TIRE BARCODE SCANNER by Aufa R",
+          short_name: "Tire Scanner",
+          description: "Barcode Scanner Ban Dunlop by Aufa R",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#f3f5f8",
+          theme_color: "#ffffff",
+          orientation: "portrait",
+          icons: [
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Cpath d='M36 44H112C142 44 158 58 154 78C150 97 130 108 100 108H26L36 44Z' fill='%23FFD100'/%3E%3Cpath d='M50 52H108C130 52 142 62 139 77C136 91 121 99 99 99H42L50 52Z' fill='%23E30613'/%3E%3Cpath d='M70 63H102C114 63 121 68 119 77C117 85 109 89 97 89H66L70 63Z' fill='%23FFFFFF'/%3E%3Ctext x='96' y='152' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='26'%3ESCANNER%3C/text%3E%3C/svg%3E",
+              sizes: "192x192",
+              type: "image/svg+xml"
+            },
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23111827'/%3E%3Cpath d='M96 118H298C378 118 421 155 410 208C400 258 346 288 266 288H69L96 118Z' fill='%23FFD100'/%3E%3Cpath d='M133 139H288C346 139 378 165 370 205C362 242 322 264 264 264H112L133 139Z' fill='%23E30613'/%3E%3Cpath d='M186 168H272C304 168 322 181 317 205C312 226 290 237 258 237H176L186 168Z' fill='%23FFFFFF'/%3E%3Ctext x='256' y='405' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='68'%3ESCANNER%3C/text%3E%3C/svg%3E",
+              sizes: "512x512",
+              type: "image/svg+xml"
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        document.getElementById('pwaManifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+      } catch (e) {}
+    })();
 
     const STORAGE_KEY = 'tire_barcode_scanner_aufa_v1';
+    const PERM_GRANTED_KEY = 'tire_scanner_cam_perm_ok';
     let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let html5QrCode = null;
     let isScanning = false;
@@ -656,6 +936,7 @@
     let lastScanValue = '';
     let lastScanTimestamp = 0;
     let deferredPrompt = null;
+    let pendingAutoTorch = false;
 
     const toggleCamBtn = document.getElementById('toggleCamBtn');
     const toggleCamText = document.getElementById('toggleCamText');
@@ -664,8 +945,8 @@
     const scanImageBtn = document.getElementById('scanImageBtn');
     const imageFileInput = document.getElementById('imageFileInput');
     const camStatusBadge = document.getElementById('camStatusBadge');
-    const scannerPlaceholder = document.getElementById('scannerPlaceholder');
-    const scanLaser = document.getElementById('scanLaser');
+    const scannerIdle = document.getElementById('scannerIdle');
+    const hudOverlay = document.getElementById('hudOverlay');
     const zoomBox = document.getElementById('zoomBox');
     const zoomSlider = document.getElementById('zoomSlider');
     const zoomValue = document.getElementById('zoomValue');
@@ -686,18 +967,27 @@
     const installBtn = document.getElementById('installBtn');
     const toastEl = document.getElementById('toast');
 
-    const SUPPORTED_FORMATS = [
-      Html5QrcodeSupportedFormats.ITF,
-      Html5QrcodeSupportedFormats.CODE_128,
-      Html5QrcodeSupportedFormats.CODE_39,
-      Html5QrcodeSupportedFormats.CODE_93,
-      Html5QrcodeSupportedFormats.CODABAR,
-      Html5QrcodeSupportedFormats.EAN_13,
-      Html5QrcodeSupportedFormats.EAN_8,
-      Html5QrcodeSupportedFormats.UPC_A,
-      Html5QrcodeSupportedFormats.QR_CODE,
-      Html5QrcodeSupportedFormats.DATA_MATRIX
-    ];
+    const permModal = document.getElementById('permModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+
+    function getSupportedFormats() {
+      if (typeof Html5QrcodeSupportedFormats === 'undefined') return undefined;
+      return [
+        Html5QrcodeSupportedFormats.ITF,
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.CODE_93,
+        Html5QrcodeSupportedFormats.CODABAR,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.DATA_MATRIX
+      ];
+    }
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -705,7 +995,7 @@
       clearTimeout(toastEl._timer);
       toastEl._timer = setTimeout(() => {
         toastEl.classList.remove('show');
-      }, 2200);
+      }, 2500);
     }
 
     function playBeep() {
@@ -714,7 +1004,7 @@
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(1050, ctx.currentTime);
+        osc.frequency.setValueAtTime(1080, ctx.currentTime);
         gain.gain.setValueAtTime(0.18, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
         osc.connect(gain);
@@ -838,13 +1128,73 @@
       showToast('Data dihapus');
     };
 
-    async function startScanner() {
+    function openPermissionModal(mode) {
+      pendingAutoTorch = (mode === 'flash');
+      if (mode === 'flash') {
+        modalTitle.textContent = 'Izinkan Kamera & Senter';
+        modalDesc.textContent = 'Untuk menyalakan lampu senter (flash) HP, izinkan akses kamera belakang terlebih dahulu.';
+        modalConfirmBtn.textContent = 'Izinkan & Nyalakan Senter';
+      } else if (mode === 'denied') {
+        modalTitle.textContent = 'Izin Kamera Diblokir Browser';
+        modalDesc.textContent = 'Ketuk ikon gembok / pengaturan di samping alamat website (infantrie111.github.io) di atas, aktifkan izin Kamera, lalu tekan tombol di bawah.';
+        modalConfirmBtn.textContent = 'Coba Izinkan Lagi';
+      } else {
+        modalTitle.textContent = 'Izinkan Kamera & Senter';
+        modalDesc.textContent = 'Pilih "Izinkan saat mengunjungi situs" pada pop-up browser agar kamera dan senter bisa memindai barcode ban.';
+        modalConfirmBtn.textContent = 'Izinkan Kamera Sekarang';
+      }
+      permModal.classList.add('open');
+    }
+
+    function closePermissionModal() {
+      permModal.classList.remove('open');
+    }
+
+    async function requestCameraAndStart(autoTorch = false) {
+      closePermissionModal();
+
+      if (!window.isSecureContext) {
+        showToast('Kamera wajib dibuka lewat link HTTPS (GitHub Pages)');
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Browser HP tidak mendukung akses kamera');
+        return;
+      }
+
       try {
-        camStatusBadge.textContent = 'Memuat...';
-        scannerPlaceholder.style.display = 'none';
+        camStatusBadge.textContent = 'Meminta Izin...';
+        const probeStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false
+        });
+        probeStream.getTracks().forEach((track) => track.stop());
+        localStorage.setItem(PERM_GRANTED_KEY, '1');
+        await startScanner(autoTorch);
+      } catch (err) {
+        camStatusBadge.textContent = 'Ditolak';
+        localStorage.removeItem(PERM_GRANTED_KEY);
+        if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+          openPermissionModal('denied');
+        } else {
+          showToast('Kamera gagal diakses: ' + (err.message || 'Cek pengaturan HP'));
+        }
+      }
+    }
+
+    async function startScanner(autoTorch = false) {
+      if (typeof Html5Qrcode === 'undefined') {
+        showToast('Library scanner belum termuat, periksa koneksi internet');
+        return;
+      }
+
+      try {
+        camStatusBadge.textContent = 'Membuka...';
+        scannerIdle.style.display = 'none';
 
         html5QrCode = new Html5Qrcode('reader', {
-          formatsToSupport: SUPPORTED_FORMATS,
+          formatsToSupport: getSupportedFormats(),
           experimentalFeatures: {
             useBarCodeDetectorIfSupported: true
           },
@@ -856,10 +1206,11 @@
           {
             fps: 15,
             qrbox: (viewfinderWidth, viewfinderHeight) => {
-              const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.78);
-              return { width: size, height: size };
-            },
-            aspectRatio: 1.0
+              return {
+                width: Math.floor(viewfinderWidth * 0.74),
+                height: Math.floor(viewfinderHeight * 0.46)
+              };
+            }
           },
           (decodedText, decodedResult) => {
             const now = Date.now();
@@ -884,20 +1235,70 @@
         isScanning = true;
         toggleCamBtn.classList.add('active');
         toggleCamText.textContent = 'Stop Scan';
-        camStatusBadge.textContent = 'Aktif';
-        scanLaser.style.display = 'block';
-        setupCameraFeatures();
+        camStatusBadge.textContent = 'Kamera Aktif';
+        camStatusBadge.classList.add('live');
+        hudOverlay.classList.add('active');
+
+        await applyContinuousFocus();
+        setupZoomControl();
+
+        if (autoTorch) {
+          setTimeout(async () => {
+            try {
+              await setTorchState(true);
+              showToast('Kamera & Senter aktif');
+            } catch (e) {
+              showToast('Kamera aktif, senter tidak didukung lensa ini');
+            }
+          }, 350);
+        }
       } catch (err) {
-        scannerPlaceholder.style.display = 'block';
+        scannerIdle.style.display = 'flex';
+        hudOverlay.classList.remove('active');
         camStatusBadge.textContent = 'Error';
-        showToast('Izin kamera ditolak atau tidak tersedia');
+        camStatusBadge.classList.remove('live');
+        showToast('Gagal membuka kamera. Coba tutup aplikasi kamera lain.');
       }
     }
 
-    function setupCameraFeatures() {
+    function getActiveVideoTrack() {
+      const videoEl = document.querySelector('#reader video');
+      if (videoEl && videoEl.srcObject) {
+        const tracks = videoEl.srcObject.getVideoTracks();
+        if (tracks && tracks.length > 0) return tracks[0];
+      }
+      return null;
+    }
+
+    async function applyContinuousFocus() {
       try {
-        const caps = html5QrCode.getRunningTrackCameraCapabilities();
-        const zoom = caps.zoomFeature();
+        const track = getActiveVideoTrack();
+        if (track && track.getCapabilities) {
+          const caps = track.getCapabilities();
+          if (caps.focusMode && caps.focusMode.includes('continuous')) {
+            await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function setupZoomControl() {
+      try {
+        const track = getActiveVideoTrack();
+        if (track && track.getCapabilities) {
+          const caps = track.getCapabilities();
+          if (caps.zoom) {
+            zoomBox.style.display = 'flex';
+            zoomSlider.min = caps.zoom.min || 1;
+            zoomSlider.max = Math.min(caps.zoom.max || 4, 5);
+            zoomSlider.step = caps.zoom.step || 0.1;
+            zoomSlider.value = caps.zoom.min || 1;
+            zoomValue.textContent = `${Number(zoomSlider.value).toFixed(1)}x`;
+            return;
+          }
+        }
+        const qrCaps = html5QrCode.getRunningTrackCameraCapabilities();
+        const zoom = qrCaps.zoomFeature();
         if (zoom && zoom.isSupported()) {
           zoomBox.style.display = 'flex';
           zoomSlider.min = zoom.min();
@@ -905,11 +1306,49 @@
           zoomSlider.step = zoom.step() || 0.1;
           zoomSlider.value = zoom.min();
           zoomValue.textContent = `${Number(zoom.min()).toFixed(1)}x`;
-        } else {
-          zoomBox.style.display = 'none';
+          return;
         }
-      } catch (e) {
-        zoomBox.style.display = 'none';
+      } catch (e) {}
+      zoomBox.style.display = 'none';
+    }
+
+    async function setTorchState(state) {
+      let applied = false;
+
+      // Method 1: Native MediaStreamTrack constraints (most reliable on Android Chrome)
+      try {
+        const track = getActiveVideoTrack();
+        if (track) {
+          await track.applyConstraints({ advanced: [{ torch: state }] });
+          applied = true;
+        }
+      } catch (e) {}
+
+      // Method 2: html5-qrcode torchFeature fallback
+      if (!applied && html5QrCode) {
+        const caps = html5QrCode.getRunningTrackCameraCapabilities();
+        const torch = caps.torchFeature();
+        if (torch && torch.isSupported()) {
+          await torch.apply(state);
+          applied = true;
+        }
+      }
+
+      if (!applied) {
+        throw new Error('Torch unsupported');
+      }
+
+      torchOn = state;
+      updateTorchUI();
+    }
+
+    function updateTorchUI() {
+      if (torchOn) {
+        torchBtn.classList.add('on');
+        torchText.textContent = 'Senter: ON';
+      } else {
+        torchBtn.classList.remove('on');
+        torchText.textContent = 'Senter: OFF';
       }
     }
 
@@ -929,51 +1368,49 @@
       toggleCamBtn.classList.remove('active');
       toggleCamText.textContent = 'Mulai Scan';
       camStatusBadge.textContent = 'Siap';
-      scannerPlaceholder.style.display = 'block';
-      scanLaser.style.display = 'none';
+      camStatusBadge.classList.remove('live');
+      scannerIdle.style.display = 'flex';
+      hudOverlay.classList.remove('active');
       zoomBox.style.display = 'none';
     }
 
-    async function setTorchState(state) {
-      const caps = html5QrCode.getRunningTrackCameraCapabilities();
-      const torch = caps.torchFeature();
-      if (!torch || !torch.isSupported()) {
-        throw new Error('Unsupported');
-      }
-      await torch.apply(state);
-      torchOn = state;
-      updateTorchUI();
-    }
-
-    function updateTorchUI() {
-      if (torchOn) {
-        torchBtn.classList.add('on');
-        torchText.textContent = 'Senter: ON';
-      } else {
-        torchBtn.classList.remove('on');
-        torchText.textContent = 'Senter: OFF';
-      }
-    }
-
-    toggleCamBtn.addEventListener('click', () => {
+    toggleCamBtn.addEventListener('click', async () => {
       if (isScanning) {
-        stopScanner();
+        await stopScanner();
+        return;
+      }
+
+      const alreadyGranted = localStorage.getItem(PERM_GRANTED_KEY) === '1';
+      if (alreadyGranted) {
+        await requestCameraAndStart(false);
       } else {
-        startScanner();
+        openPermissionModal('camera');
       }
     });
 
     torchBtn.addEventListener('click', async () => {
       if (!isScanning || !html5QrCode) {
-        showToast('Nyalakan kamera dulu untuk memakai senter');
+        openPermissionModal('flash');
         return;
       }
       try {
         await setTorchState(!torchOn);
         showToast(torchOn ? 'Senter menyala' : 'Senter dimatikan');
       } catch (err) {
-        showToast('Senter tidak didukung kamera ini');
+        showToast('Senter tidak didukung pada kamera ini');
       }
+    });
+
+    modalConfirmBtn.addEventListener('click', () => {
+      requestCameraAndStart(pendingAutoTorch);
+    });
+
+    modalCancelBtn.addEventListener('click', () => {
+      closePermissionModal();
+    });
+
+    permModal.addEventListener('click', (e) => {
+      if (e.target === permModal) closePermissionModal();
     });
 
     scanImageBtn.addEventListener('click', () => {
@@ -989,7 +1426,7 @@
       try {
         showToast('Membaca barcode dari foto...');
         const fileScanner = new Html5Qrcode('fileReaderHidden', {
-          formatsToSupport: SUPPORTED_FORMATS,
+          formatsToSupport: getSupportedFormats(),
           experimentalFeatures: {
             useBarCodeDetectorIfSupported: true
           },
@@ -1014,8 +1451,13 @@
     zoomSlider.addEventListener('input', async (e) => {
       const val = parseFloat(e.target.value);
       zoomValue.textContent = `${val.toFixed(1)}x`;
-      if (isScanning && html5QrCode) {
+      if (isScanning) {
         try {
+          const track = getActiveVideoTrack();
+          if (track) {
+            await track.applyConstraints({ advanced: [{ zoom: val }] });
+            return;
+          }
           const caps = html5QrCode.getRunningTrackCameraCapabilities();
           await caps.zoomFeature().apply(val);
         } catch (err) {}
@@ -1046,8 +1488,7 @@
         showToast('Belum ada data untuk disalin');
         return;
       }
-      const text = records.map((r) => r.code).join('
-');
+      const text = records.map((r) => r.code).join('\n');
       copyText(text, `${records.length} kode berhasil disalin!`);
     });
 
@@ -1056,10 +1497,9 @@
         showToast('Belum ada data untuk disalin');
         return;
       }
-      const header = 'No	Kode Barcode	Format	Waktu Scan';
-      const rows = records.map((r, i) => `${i + 1}	${r.code}	${r.format}	${r.timestamp}`);
-      copyText([header, ...rows].join('
-'), 'Format tabel Excel tersalin!');
+      const header = 'No\tKode Barcode\tFormat\tWaktu Scan';
+      const rows = records.map((r, i) => `${i + 1}\t${r.code}\t${r.format}\t${r.timestamp}`);
+      copyText([header, ...rows].join('\n'), 'Format tabel Excel tersalin!');
     });
 
     exportCsvBtn.addEventListener('click', () => {
@@ -1071,8 +1511,7 @@
       records.forEach((r, i) => {
         csvRows.push(`${i + 1},"${r.code.replace(/"/g, '""')}","${r.format}","${r.timestamp}"`);
       });
-      const blob = new Blob([csvRows.join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
