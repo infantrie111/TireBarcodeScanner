@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tire Scanner">
+  <title>TIRE BARCODE SCANNER - by Aufa R</title>
+  <link rel="manifest" id="pwaManifest">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --dunlop-yellow: #ffd100;
+      --dunlop-red: #e30613;
+      --dunlop-dark: #18181b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 3px solid var(--dunlop-yellow);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dunlop-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .title-group span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--dunlop-red);
+      display: block;
+    }
+
+    .btn-install {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--dunlop-yellow);
+      color: var(--dunlop-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(255, 209, 0, 0.4);
+    }
+
+    main {
+      max-width: 680px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: #f3f4f6;
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .scanner-wrapper {
+      position: relative;
+      width: 100%;
+      background: #111827;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #reader {
+      width: 100%;
+    }
+
+    #reader video {
+      object-fit: cover !important;
+      border-radius: 12px;
+    }
+
+    .scanner-placeholder {
+      text-align: center;
+      color: #d1d5db;
+      padding: 32px 16px;
+    }
+
+    .scanner-placeholder p {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      color: #9ca3af;
+    }
+
+    .scan-laser {
+      display: none;
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--dunlop-red);
+      box-shadow: 0 0 10px var(--dunlop-red), 0 0 4px var(--dunlop-yellow);
+      z-index: 10;
+      pointer-events: none;
+      animation: scanMove 2s infinite ease-in-out;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 22%; }
+      50% { top: 78%; }
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--dunlop-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary.active {
+      background: var(--danger);
+    }
+
+    .btn-flash {
+      background: #f3f4f6;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-flash.on {
+      background: var(--dunlop-yellow);
+      color: var(--dunlop-dark);
+      border-color: #eab308;
+      box-shadow: 0 2px 10px rgba(250, 204, 21, 0.45);
+    }
+
+    .btn-gallery {
+      width: 100%;
+      margin-top: 8px;
+      background: #f9fafb;
+      color: var(--text-main);
+      border-color: var(--border);
+      font-size: 0.82rem;
+      padding: 9px 12px;
+    }
+
+    .zoom-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .zoom-box input[type="range"] {
+      flex: 1;
+      accent-color: var(--dunlop-dark);
+    }
+
+    .manual-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .input-field {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.86rem;
+      background: #f9fafb;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--dunlop-dark);
+      background: #ffffff;
+    }
+
+    .btn-save-manual {
+      background: var(--dunlop-yellow);
+      color: var(--dunlop-dark);
+      padding: 10px 16px;
+    }
+
+    .last-result-card {
+      border-left: 5px solid var(--success);
+      display: none;
+    }
+
+    .last-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .last-code-text {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #14532d;
+      word-break: break-all;
+    }
+
+    .last-meta {
+      font-size: 0.74rem;
+      color: #15803d;
+      margin-top: 2px;
+    }
+
+    .btn-copy-main {
+      background: var(--success);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .toolbar-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sm {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #f9fafb;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .search-bar {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .item-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .format-tag {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.68rem;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn.del {
+      color: var(--danger);
+      border-color: #fee2e2;
+      background: #fef2f2;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dunlop-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 209, 0, 0.4);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-left">
+        <div class="dunlop-logo" aria-label="Dunlop Logo">
+          <svg width="64" height="30" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 10H98C128 10 144 24 140 44C136 63 116 74 86 74H12L22 10Z" fill="#FFD100"/>
+            <path d="M36 18H94C116 18 128 28 125 43C122 57 107 65 85 65H28L36 18Z" fill="#E30613"/>
+            <path d="M56 29H88C100 29 107 34 105 43C103 51 95 55 83 55H52L56 29Z" fill="#FFFFFF"/>
+            <path d="M12 22L46 22L44 30L10 30L12 22Z" fill="#E30613"/>
+            <path d="M8 38L43 38L41 46L6 46L8 38Z" fill="#E30613"/>
+            <path d="M4 54L40 54L38 62L2 62L4 54Z" fill="#E30613"/>
+          </svg>
+          <span style="font-size: 9px; font-weight: 900; letter-spacing: 1.4px; color: #111827; margin-top: -2px;">DUNLOP</span>
+        </div>
+        <div class="title-group">
+          <h1>TIRE BARCODE SCANNER</h1>
+          <span>by Aufa R</span>
+        </div>
+      </div>
+      <button id="installBtn" class="btn-install">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Install App
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+          </svg>
+          Kamera Pemindai Barcode
+        </div>
+        <span id="camStatusBadge" class="badge">Siap</span>
+      </div>
+
+      <div class="scanner-wrapper">
+        <div id="scanLaser" class="scan-laser"></div>
+        <div id="scannerPlaceholder" class="scanner-placeholder">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ffd100" stroke-width="1.8">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <p>Tekan <strong>Mulai Scan</strong> dan arahkan kamera ke barcode ban</p>
+        </div>
+        <div id="reader"></div>
+      </div>
+
+      <div class="controls-grid">
+        <button id="toggleCamBtn" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span id="toggleCamText">Mulai Scan</span>
+        </button>
+
+        <button id="torchBtn" class="btn btn-flash">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span id="torchText">Senter: OFF</span>
+        </button>
+      </div>
+
+      <button id="scanImageBtn" class="btn btn-gallery">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Scan dari Foto / Galeri
+      </button>
+      <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+      <div id="fileReaderHidden" style="display: none;"></div>
+
+      <div id="zoomBox" class="zoom-box">
+        <span>Zoom</span>
+        <input id="zoomSlider" type="range" min="1" max="4" step="0.1" value="1">
+        <span id="zoomValue">1.0x</span>
+      </div>
+
+      <div class="manual-row">
+        <input id="manualInput" type="text" class="input-field" placeholder="Input manual kode barcode ban (misal: 24443151)...">
+        <button id="manualSaveBtn" class="btn btn-save-manual">Simpan</button>
+      </div>
+    </section>
+
+    <section id="lastResultCard" class="card last-result-card">
+      <div class="card-header">
+        <div class="card-title" style="color: #15803d;">Hasil Scan Terakhir</div>
+        <span id="lastFormatBadge" class="format-tag">ITF</span>
+      </div>
+      <div class="last-code-box">
+        <div>
+          <div id="lastCodeText" class="last-code-text">-</div>
+          <div id="lastTimeText" class="last-meta">-</div>
+        </div>
+        <button id="copyLastBtn" class="btn btn-copy-main">Salin Kode</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          Data Tersimpan
+          <span id="totalCountBadge" class="badge">0</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="copyAllCodesBtn" class="btn btn-sm">Salin Semua Kode</button>
+        <button id="copyExcelBtn" class="btn btn-sm">Salin Format Excel</button>
+        <button id="exportCsvBtn" class="btn btn-sm">Download CSV</button>
+        <button id="clearAllBtn" class="btn btn-sm btn-danger-outline">Hapus Semua</button>
+      </div>
+
+      <input id="searchInput" type="text" class="input-field search-bar" placeholder="Cari nomor barcode tersimpan...">
+
+      <div id="historyList" class="history-list">
+        <div class="empty-state">Belum ada data barcode tersimpan.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const manifestData = {
+      name: "TIRE BARCODE SCANNER by Aufa R",
+      short_name: "Tire Scanner",
+      description: "Barcode Scanner Ban Dunlop by Aufa R",
+      start_url: window.location.href,
+      display: "standalone",
+      background_color: "#f4f6f9",
+      theme_color: "#ffffff",
+      orientation: "portrait",
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111827'/%3E%3Cpath d='M36 44H112C142 44 158 58 154 78C150 97 130 108 100 108H26L36 44Z' fill='%23FFD100'/%3E%3Cpath d='M50 52H108C130 52 142 62 139 77C136 91 121 99 99 99H42L50 52Z' fill='%23E30613'/%3E%3Cpath d='M70 63H102C114 63 121 68 119 77C117 85 109 89 97 89H66L70 63Z' fill='%23FFFFFF'/%3E%3Ctext x='96' y='152' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='26'%3ESCANNER%3C/text%3E%3C/svg%3E",
+          sizes: "192x192",
+          type: "image/svg+xml"
+        },
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23111827'/%3E%3Cpath d='M96 118H298C378 118 421 155 410 208C400 258 346 288 266 288H69L96 118Z' fill='%23FFD100'/%3E%3Cpath d='M133 139H288C346 139 378 165 370 205C362 242 322 264 264 264H112L133 139Z' fill='%23E30613'/%3E%3Cpath d='M186 168H272C304 168 322 181 317 205C312 226 290 237 258 237H176L186 168Z' fill='%23FFFFFF'/%3E%3Ctext x='256' y='405' text-anchor='middle' fill='%23FFFFFF' font-family='Arial' font-weight='bold' font-size='68'%3ESCANNER%3C/text%3E%3C/svg%3E",
+          sizes: "512x512",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+    document.getElementById('pwaManifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+
+    const STORAGE_KEY = 'tire_barcode_scanner_aufa_v1';
+    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let html5QrCode = null;
+    let isScanning = false;
+    let torchOn = false;
+    let lastScanValue = '';
+    let lastScanTimestamp = 0;
+    let deferredPrompt = null;
+
+    const toggleCamBtn = document.getElementById('toggleCamBtn');
+    const toggleCamText = document.getElementById('toggleCamText');
+    const torchBtn = document.getElementById('torchBtn');
+    const torchText = document.getElementById('torchText');
+    const scanImageBtn = document.getElementById('scanImageBtn');
+    const imageFileInput = document.getElementById('imageFileInput');
+    const camStatusBadge = document.getElementById('camStatusBadge');
+    const scannerPlaceholder = document.getElementById('scannerPlaceholder');
+    const scanLaser = document.getElementById('scanLaser');
+    const zoomBox = document.getElementById('zoomBox');
+    const zoomSlider = document.getElementById('zoomSlider');
+    const zoomValue = document.getElementById('zoomValue');
+    const manualInput = document.getElementById('manualInput');
+    const manualSaveBtn = document.getElementById('manualSaveBtn');
+    const lastResultCard = document.getElementById('lastResultCard');
+    const lastCodeText = document.getElementById('lastCodeText');
+    const lastTimeText = document.getElementById('lastTimeText');
+    const lastFormatBadge = document.getElementById('lastFormatBadge');
+    const copyLastBtn = document.getElementById('copyLastBtn');
+    const totalCountBadge = document.getElementById('totalCountBadge');
+    const historyList = document.getElementById('historyList');
+    const searchInput = document.getElementById('searchInput');
+    const copyAllCodesBtn = document.getElementById('copyAllCodesBtn');
+    const copyExcelBtn = document.getElementById('copyExcelBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const installBtn = document.getElementById('installBtn');
+    const toastEl = document.getElementById('toast');
+
+    const SUPPORTED_FORMATS = [
+      Html5QrcodeSupportedFormats.ITF,
+      Html5QrcodeSupportedFormats.CODE_128,
+      Html5QrcodeSupportedFormats.CODE_39,
+      Html5QrcodeSupportedFormats.CODE_93,
+      Html5QrcodeSupportedFormats.CODABAR,
+      Html5QrcodeSupportedFormats.EAN_13,
+      Html5QrcodeSupportedFormats.EAN_8,
+      Html5QrcodeSupportedFormats.UPC_A,
+      Html5QrcodeSupportedFormats.QR_CODE,
+      Html5QrcodeSupportedFormats.DATA_MATRIX
+    ];
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1050, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.14);
+      } catch (e) {}
+    }
+
+    function formatDateTime(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())}`;
+    }
+
+    function copyText(text, successMessage = 'Berhasil disalin!') {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage);
+        }).catch(() => {
+          fallbackCopy(text, successMessage);
+        });
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function persistRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      renderRecords();
+    }
+
+    function addRecord(code, formatName = 'BARCODE') {
+      const cleanCode = String(code).trim();
+      if (!cleanCode) return;
+
+      const now = new Date();
+      const entry = {
+        id: Date.now() + Math.random().toString(36).slice(2, 6),
+        code: cleanCode,
+        format: formatName,
+        timestamp: formatDateTime(now)
+      };
+
+      records.unshift(entry);
+      persistRecords();
+
+      lastResultCard.style.display = 'block';
+      lastCodeText.textContent = entry.code;
+      lastTimeText.textContent = `Tersimpan: ${entry.timestamp}`;
+      lastFormatBadge.textContent = entry.format;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderRecords() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = query
+        ? records.filter((item) => item.code.toLowerCase().includes(query) || item.timestamp.toLowerCase().includes(query))
+        : records;
+
+      totalCountBadge.textContent = records.length;
+
+      if (filtered.length === 0) {
+        historyList.innerHTML = `<div class="empty-state">${records.length === 0 ? 'Belum ada data barcode tersimpan.' : 'Kode tidak ditemukan.'}</div>`;
+        return;
+      }
+
+      historyList.innerHTML = filtered.map((item) => {
+        const realNumber = records.length - records.indexOf(item);
+        return `
+          <div class="history-item">
+            <div class="item-info">
+              <div class="item-code">${escapeHtml(item.code)}</div>
+              <div class="item-sub">
+                <span>#${realNumber}</span>
+                <span class="format-tag">${escapeHtml(item.format)}</span>
+                <span>${escapeHtml(item.timestamp)}</span>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button class="icon-btn" onclick="copySingle('${item.id}')">Salin</button>
+              <button class="icon-btn del" onclick="deleteSingle('${item.id}')">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.copySingle = function(id) {
+      const found = records.find((r) => r.id === id);
+      if (found) copyText(found.code, `Tersalin: ${found.code}`);
+    };
+
+    window.deleteSingle = function(id) {
+      records = records.filter((r) => r.id !== id);
+      persistRecords();
+      showToast('Data dihapus');
+    };
+
+    async function startScanner() {
+      try {
+        camStatusBadge.textContent = 'Memuat...';
+        scannerPlaceholder.style.display = 'none';
+
+        html5QrCode = new Html5Qrcode('reader', {
+          formatsToSupport: SUPPORTED_FORMATS,
+          experimentalFeatures: {
+            useBarCodeDetectorIfSupported: true
+          },
+          verbose: false
+        });
+
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          {
+            fps: 15,
+            qrbox: (viewfinderWidth, viewfinderHeight) => {
+              const size = Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.78);
+              return { width: size, height: size };
+            },
+            aspectRatio: 1.0
+          },
+          (decodedText, decodedResult) => {
+            const now = Date.now();
+            if (decodedText === lastScanValue && now - lastScanTimestamp < 2500) {
+              return;
+            }
+            lastScanValue = decodedText;
+            lastScanTimestamp = now;
+
+            const fmt = decodedResult && decodedResult.result && decodedResult.result.format
+              ? decodedResult.result.format.formatName
+              : 'BARCODE';
+
+            playBeep();
+            if (navigator.vibrate) navigator.vibrate(90);
+            addRecord(decodedText, fmt);
+            showToast(`Scan berhasil: ${decodedText}`);
+          },
+          () => {}
+        );
+
+        isScanning = true;
+        toggleCamBtn.classList.add('active');
+        toggleCamText.textContent = 'Stop Scan';
+        camStatusBadge.textContent = 'Aktif';
+        scanLaser.style.display = 'block';
+        setupCameraFeatures();
+      } catch (err) {
+        scannerPlaceholder.style.display = 'block';
+        camStatusBadge.textContent = 'Error';
+        showToast('Izin kamera ditolak atau tidak tersedia');
+      }
+    }
+
+    function setupCameraFeatures() {
+      try {
+        const caps = html5QrCode.getRunningTrackCameraCapabilities();
+        const zoom = caps.zoomFeature();
+        if (zoom && zoom.isSupported()) {
+          zoomBox.style.display = 'flex';
+          zoomSlider.min = zoom.min();
+          zoomSlider.max = zoom.max();
+          zoomSlider.step = zoom.step() || 0.1;
+          zoomSlider.value = zoom.min();
+          zoomValue.textContent = `${Number(zoom.min()).toFixed(1)}x`;
+        } else {
+          zoomBox.style.display = 'none';
+        }
+      } catch (e) {
+        zoomBox.style.display = 'none';
+      }
+    }
+
+    async function stopScanner() {
+      if (html5QrCode && isScanning) {
+        try {
+          if (torchOn) {
+            await setTorchState(false);
+          }
+          await html5QrCode.stop();
+          await html5QrCode.clear();
+        } catch (e) {}
+      }
+      isScanning = false;
+      torchOn = false;
+      updateTorchUI();
+      toggleCamBtn.classList.remove('active');
+      toggleCamText.textContent = 'Mulai Scan';
+      camStatusBadge.textContent = 'Siap';
+      scannerPlaceholder.style.display = 'block';
+      scanLaser.style.display = 'none';
+      zoomBox.style.display = 'none';
+    }
+
+    async function setTorchState(state) {
+      const caps = html5QrCode.getRunningTrackCameraCapabilities();
+      const torch = caps.torchFeature();
+      if (!torch || !torch.isSupported()) {
+        throw new Error('Unsupported');
+      }
+      await torch.apply(state);
+      torchOn = state;
+      updateTorchUI();
+    }
+
+    function updateTorchUI() {
+      if (torchOn) {
+        torchBtn.classList.add('on');
+        torchText.textContent = 'Senter: ON';
+      } else {
+        torchBtn.classList.remove('on');
+        torchText.textContent = 'Senter: OFF';
+      }
+    }
+
+    toggleCamBtn.addEventListener('click', () => {
+      if (isScanning) {
+        stopScanner();
+      } else {
+        startScanner();
+      }
+    });
+
+    torchBtn.addEventListener('click', async () => {
+      if (!isScanning || !html5QrCode) {
+        showToast('Nyalakan kamera dulu untuk memakai senter');
+        return;
+      }
+      try {
+        await setTorchState(!torchOn);
+        showToast(torchOn ? 'Senter menyala' : 'Senter dimatikan');
+      } catch (err) {
+        showToast('Senter tidak didukung kamera ini');
+      }
+    });
+
+    scanImageBtn.addEventListener('click', () => {
+      imageFileInput.click();
+    });
+
+    imageFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (isScanning) {
+        await stopScanner();
+      }
+      try {
+        showToast('Membaca barcode dari foto...');
+        const fileScanner = new Html5Qrcode('fileReaderHidden', {
+          formatsToSupport: SUPPORTED_FORMATS,
+          experimentalFeatures: {
+            useBarCodeDetectorIfSupported: true
+          },
+          verbose: false
+        });
+        const result = await fileScanner.scanFileV2(file, false);
+        const fmt = result && result.result && result.result.format
+          ? result.result.format.formatName
+          : 'BARCODE';
+        playBeep();
+        if (navigator.vibrate) navigator.vibrate(90);
+        addRecord(result.decodedText, fmt);
+        showToast(`Berhasil dibaca: ${result.decodedText}`);
+        fileScanner.clear();
+      } catch (err) {
+        showToast('Barcode tidak terbaca pada foto ini');
+      } finally {
+        imageFileInput.value = '';
+      }
+    });
+
+    zoomSlider.addEventListener('input', async (e) => {
+      const val = parseFloat(e.target.value);
+      zoomValue.textContent = `${val.toFixed(1)}x`;
+      if (isScanning && html5QrCode) {
+        try {
+          const caps = html5QrCode.getRunningTrackCameraCapabilities();
+          await caps.zoomFeature().apply(val);
+        } catch (err) {}
+      }
+    });
+
+    manualSaveBtn.addEventListener('click', () => {
+      const val = manualInput.value.trim();
+      if (!val) {
+        showToast('Ketik kode terlebih dahulu');
+        return;
+      }
+      addRecord(val, 'MANUAL');
+      manualInput.value = '';
+      showToast(`Tersimpan: ${val}`);
+    });
+
+    manualInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') manualSaveBtn.click();
+    });
+
+    copyLastBtn.addEventListener('click', () => {
+      copyText(lastCodeText.textContent, `Tersalin: ${lastCodeText.textContent}`);
+    });
+
+    copyAllCodesBtn.addEventListener('click', () => {
+      if (records.length === 0) {
+        showToast('Belum ada data untuk disalin');
+        return;
+      }
+      const text = records.map((r) => r.code).join('
+');
+      copyText(text, `${records.length} kode berhasil disalin!`);
+    });
+
+    copyExcelBtn.addEventListener('click', () => {
+      if (records.length === 0) {
+        showToast('Belum ada data untuk disalin');
+        return;
+      }
+      const header = 'No	Kode Barcode	Format	Waktu Scan';
+      const rows = records.map((r, i) => `${i + 1}	${r.code}	${r.format}	${r.timestamp}`);
+      copyText([header, ...rows].join('
+'), 'Format tabel Excel tersalin!');
+    });
+
+    exportCsvBtn.addEventListener('click', () => {
+      if (records.length === 0) {
+        showToast('Belum ada data untuk diunduh');
+        return;
+      }
+      const csvRows = ['No,Kode Barcode,Format,Waktu Scan'];
+      records.forEach((r, i) => {
+        csvRows.push(`${i + 1},"${r.code.replace(/"/g, '""')}","${r.format}","${r.timestamp}"`);
+      });
+      const blob = new Blob([csvRows.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tire-barcode-scan-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV diunduh');
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (records.length === 0) return;
+      if (confirm('Hapus semua riwayat scan yang tersimpan?')) {
+        records = [];
+        lastResultCard.style.display = 'none';
+        persistRecords();
+        showToast('Semua data dibersihkan');
+      }
+    });
+
+    searchInput.addEventListener('input', renderRecords);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+
+    renderRecords();
+  </script>
+</body>
+</html>
