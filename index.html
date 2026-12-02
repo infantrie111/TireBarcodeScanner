@@ -12,17 +12,18 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
-      --bg-page: #f3f5f8;
+      --bg-page: #f1f4f8;
       --bg-card: #ffffff;
       --text-main: #111827;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
       --dunlop-yellow: #ffd100;
       --dunlop-red: #e30613;
       --dunlop-dark: #14171f;
-      --success: #16a34a;
+      --success: #15803d;
+      --success-bright: #16a34a;
       --danger: #dc2626;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -37,23 +38,24 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       min-height: 100dvh;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      font-size: 16px;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
 
     header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 3px solid var(--dunlop-yellow);
-      padding: 10px 14px;
+      padding: 11px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
 
     .header-inner {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -74,11 +76,11 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      border: 1.5px solid #e5e7eb;
-      border-radius: 9px;
-      padding: 4px 7px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      padding: 5px 8px;
       flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .title-group {
@@ -86,21 +88,19 @@
     }
 
     .title-group h1 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
       color: var(--text-main);
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .title-group span {
-      font-size: 0.75rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--dunlop-red);
       display: block;
+      margin-top: 1px;
     }
 
     .btn-install {
@@ -110,9 +110,9 @@
       background: var(--dunlop-yellow);
       color: var(--dunlop-dark);
       border: none;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.74rem;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
@@ -120,19 +120,19 @@
     }
 
     main {
-      max-width: 520px;
+      max-width: 540px;
       margin: 12px auto 0;
       padding: 0 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 15px;
       box-shadow: var(--shadow);
     }
 
@@ -140,32 +140,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 0.9rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .badge {
       background: #f3f4f6;
       color: var(--text-main);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
     }
 
     .badge.live {
       background: #dcfce7;
-      color: #15803d;
+      color: #14532d;
       border-color: #86efac;
     }
 
@@ -173,11 +173,11 @@
     .scanner-viewport {
       position: relative;
       width: 100%;
-      height: 370px;
+      height: 325px;
       background: #0f172a;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
     }
 
     #reader {
@@ -193,7 +193,6 @@
       object-fit: cover !important;
     }
 
-    /* Hide default html5-qrcode shaded box so camera is 100% transparent */
     #reader__scan_region img,
     #reader__dashboard {
       display: none !important;
@@ -209,35 +208,35 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.98) 100%);
+      padding: 20px 20px 74px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.98) 100%);
     }
 
     .idle-icon-ring {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       border-radius: 22px;
-      background: rgba(255, 209, 0, 0.12);
-      border: 2px solid rgba(255, 209, 0, 0.45);
+      background: rgba(255, 209, 0, 0.14);
+      border: 2px solid rgba(255, 209, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 0 24px rgba(255, 209, 0, 0.18);
+      margin-bottom: 12px;
+      box-shadow: 0 0 24px rgba(255, 209, 0, 0.2);
     }
 
     .scanner-idle h3 {
       color: #ffffff;
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 1.06rem;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
     .scanner-idle p {
-      color: #94a3b8;
-      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-size: 0.9rem;
       line-height: 1.45;
-      max-width: 250px;
+      max-width: 280px;
     }
 
     /* Transparent HUD overlay when camera is active */
@@ -250,6 +249,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding-bottom: 54px;
     }
 
     .hud-overlay.active {
@@ -258,18 +258,18 @@
 
     .scan-reticle {
       position: relative;
-      width: 74%;
-      height: 46%;
+      width: 78%;
+      height: 52%;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.04);
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
     }
 
     .corner {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-color: var(--dunlop-yellow);
       border-style: solid;
     }
@@ -283,7 +283,7 @@
       position: absolute;
       left: 8%;
       right: 8%;
-      height: 2.5px;
+      height: 3px;
       background: var(--dunlop-red);
       box-shadow: 0 0 10px var(--dunlop-red), 0 0 4px var(--dunlop-yellow);
       animation: laserSweep 2s infinite ease-in-out;
@@ -295,16 +295,16 @@
     }
 
     .hud-hint {
-      margin-top: 12px;
-      background: rgba(15, 23, 42, 0.55);
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       color: #ffffff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     /* Translucent Floating Glass Controls inside Viewport Bottom */
@@ -323,40 +323,40 @@
       display: none;
       align-items: center;
       gap: 10px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.66);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      font-size: 0.75rem;
+      font-size: 0.86rem;
       font-weight: 700;
     }
 
     .zoom-pill input[type="range"] {
       flex: 1;
       accent-color: var(--dunlop-yellow);
-      height: 4px;
+      height: 6px;
     }
 
     .glass-btn-row {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 9px;
     }
 
     .glass-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 12px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
+      gap: 8px;
+      padding: 13px 12px;
+      border-radius: 13px;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       transition: transform 0.12s ease, background 0.15s ease;
@@ -367,38 +367,38 @@
     }
 
     .btn-cam-glass {
-      background: rgba(255, 209, 0, 0.92);
+      background: rgba(255, 209, 0, 0.95);
       color: var(--dunlop-dark);
-      border-color: rgba(255, 209, 0, 0.95);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 209, 0, 0.98);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
 
     .btn-cam-glass.active {
-      background: rgba(220, 38, 38, 0.9);
+      background: rgba(220, 38, 38, 0.94);
       color: #ffffff;
-      border-color: rgba(248, 113, 113, 0.6);
+      border-color: rgba(248, 113, 113, 0.7);
     }
 
     .btn-flash-glass {
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.7);
       color: #ffffff;
     }
 
     .btn-flash-glass.on {
-      background: rgba(255, 209, 0, 0.95);
+      background: rgba(255, 209, 0, 0.96);
       color: var(--dunlop-dark);
       border-color: #ffffff;
-      box-shadow: 0 0 16px rgba(255, 209, 0, 0.65);
+      box-shadow: 0 0 16px rgba(255, 209, 0, 0.7);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
@@ -411,95 +411,112 @@
 
     .btn-gallery {
       width: 100%;
-      margin-top: 10px;
+      margin-top: 11px;
       background: #f8fafc;
       color: var(--text-main);
       border-color: var(--border);
     }
 
-    .manual-row {
+    /* Prominent Last Scan Result Box (Moved UP inside Top Card) */
+    .last-result-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .last-result-header {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
     }
 
-    .input-field {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.85rem;
-      background: #f8fafc;
-      color: var(--text-main);
-      outline: none;
+    .last-result-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .input-field:focus {
-      border-color: var(--dunlop-dark);
-      background: #ffffff;
-    }
-
-    .btn-save-manual {
-      background: var(--dunlop-dark);
-      color: #ffffff;
-      padding: 10px 16px;
-      flex-shrink: 0;
-    }
-
-    /* Last Scan Result Card */
-    .last-result-card {
-      border-left: 5px solid var(--success);
-      display: none;
+    .last-result-section.empty .last-result-title {
+      color: var(--text-muted);
     }
 
     .last-code-box {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 12px;
       background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 12px;
-      border-radius: 11px;
+      border: 2px solid #22c55e;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+    }
+
+    .last-result-section.empty .last-code-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      box-shadow: none;
+      text-align: center;
+      padding: 18px 14px;
     }
 
     .last-code-text {
       font-family: "Courier New", Courier, monospace;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #14532d;
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #064e3b;
+      letter-spacing: 1px;
       word-break: break-all;
+      line-height: 1.2;
+    }
+
+    .last-result-section.empty .last-code-text {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0;
     }
 
     .last-meta {
-      font-size: 0.73rem;
-      color: #15803d;
-      margin-top: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #166534;
+      margin-top: 4px;
     }
 
     .btn-copy-main {
-      background: var(--success);
+      width: 100%;
+      background: var(--success-bright);
       color: #ffffff;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      flex-shrink: 0;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .last-result-section.empty .btn-copy-main {
+      display: none;
     }
 
     /* Saved Data List */
     .toolbar-actions {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 9px;
+      margin-bottom: 12px;
     }
 
     .btn-sm {
-      padding: 9px 10px;
-      font-size: 0.78rem;
-      border-radius: 9px;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 11px;
       background: #f8fafc;
       color: var(--text-main);
       border: 1px solid var(--border);
@@ -511,16 +528,28 @@
       background: #fef2f2;
     }
 
-    .search-bar {
+    .input-field {
       width: 100%;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.96rem;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .input-field:focus {
+      border-color: var(--dunlop-dark);
+      background: #ffffff;
     }
 
     .history-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 360px;
+      gap: 10px;
+      max-height: 400px;
       overflow-y: auto;
     }
 
@@ -529,9 +558,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
       background: #ffffff;
     }
 
@@ -542,19 +571,20 @@
 
     .item-code {
       font-family: "Courier New", Courier, monospace;
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: 1.24rem;
+      font-weight: 900;
       color: var(--text-main);
       word-break: break-all;
     }
 
     .item-sub {
-      font-size: 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -562,41 +592,42 @@
       background: #fef9c3;
       color: #854d0e;
       border: 1px solid #fde047;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.78rem;
     }
 
     .item-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      padding: 8px 11px;
-      border-radius: 8px;
+      padding: 10px 13px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text-main);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .icon-btn.del {
       color: var(--danger);
-      border-color: #fee2e2;
+      border-color: #fecaca;
       background: #fef2f2;
     }
 
     .empty-state {
       text-align: center;
-      padding: 26px 12px;
+      padding: 28px 12px;
       color: var(--text-muted);
-      font-size: 0.83rem;
+      font-size: 0.94rem;
+      font-weight: 600;
     }
 
     /* Permission Pop-up Modal */
@@ -605,7 +636,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       align-items: center;
@@ -619,10 +650,10 @@
 
     .modal-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       background: #ffffff;
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 22px;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
       border-top: 4px solid var(--dunlop-yellow);
@@ -635,46 +666,46 @@
     }
 
     .modal-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
       background: #fef9c3;
       color: #854d0e;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
       border: 1px solid #fde047;
     }
 
     .modal-card h3 {
-      font-size: 1.02rem;
+      font-size: 1.14rem;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .modal-card p {
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      line-height: 1.48;
-      margin-bottom: 16px;
+      line-height: 1.5;
+      margin-bottom: 18px;
     }
 
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-modal-allow {
       width: 100%;
       background: var(--dunlop-yellow);
       color: var(--dunlop-dark);
-      padding: 12px;
-      font-size: 0.88rem;
+      padding: 14px;
+      font-size: 0.98rem;
       font-weight: 800;
-      border-radius: 11px;
+      border-radius: 12px;
       border: none;
       cursor: pointer;
     }
@@ -683,10 +714,10 @@
       width: 100%;
       background: #f3f4f6;
       color: var(--text-muted);
-      padding: 10px;
-      font-size: 0.82rem;
+      padding: 12px;
+      font-size: 0.92rem;
       font-weight: 700;
-      border-radius: 11px;
+      border-radius: 12px;
       border: none;
       cursor: pointer;
     }
@@ -694,22 +725,22 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--dunlop-dark);
       color: #ffffff;
-      padding: 10px 18px;
+      padding: 12px 20px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 100;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 209, 0, 0.45);
-      max-width: 90vw;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 209, 0, 0.5);
+      max-width: 92vw;
       text-align: center;
     }
 
@@ -724,7 +755,7 @@
     <div class="header-inner">
       <div class="brand-left">
         <div class="dunlop-logo" aria-label="Dunlop Logo">
-          <svg width="58" height="26" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="60" height="27" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 10H98C128 10 144 24 140 44C136 63 116 74 86 74H12L22 10Z" fill="#FFD100"/>
             <path d="M36 18H94C116 18 128 28 125 43C122 57 107 65 85 65H28L36 18Z" fill="#E30613"/>
             <path d="M56 29H88C100 29 107 34 105 43C103 51 95 55 83 55H52L56 29Z" fill="#FFFFFF"/>
@@ -732,7 +763,7 @@
             <path d="M8 38L43 38L41 46L6 46L8 38Z" fill="#E30613"/>
             <path d="M4 54L40 54L38 62L2 62L4 54Z" fill="#E30613"/>
           </svg>
-          <span style="font-size: 8.5px; font-weight: 900; letter-spacing: 1.4px; color: #111827; margin-top: -1px;">DUNLOP</span>
+          <span style="font-size: 9px; font-weight: 900; letter-spacing: 1.4px; color: #111827; margin-top: -1px;">DUNLOP</span>
         </div>
         <div class="title-group">
           <h1>TIRE BARCODE SCANNER</h1>
@@ -740,7 +771,7 @@
         </div>
       </div>
       <button id="installBtn" class="btn-install">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
@@ -754,7 +785,7 @@
     <section class="card">
       <div class="card-header">
         <div class="card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
             <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
             <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
@@ -772,7 +803,7 @@
         <!-- Centered Idle Overlay -->
         <div id="scannerIdle" class="scanner-idle">
           <div class="idle-icon-ring">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffd100" stroke-width="2">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd100" stroke-width="2">
               <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
               <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
               <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
@@ -782,7 +813,7 @@
             </svg>
           </div>
           <h3>Kamera Belum Aktif</h3>
-          <p>Ketuk <strong>Mulai Scan</strong> di bawah untuk mengizinkan kamera &amp; memindai barcode ban</p>
+          <p>Tekan tombol <strong>Mulai Scan</strong> di bawah untuk memindai barcode ban</p>
         </div>
 
         <!-- Transparent Camera Viewfinder HUD -->
@@ -794,7 +825,7 @@
             <span class="corner br"></span>
             <div class="scan-laser"></div>
           </div>
-          <div class="hud-hint">Posisikan barcode ban di dalam kotak</div>
+          <div class="hud-hint">Arahkan barcode ban ke dalam kotak</div>
         </div>
 
         <!-- Translucent Floating Controls on Camera -->
@@ -807,14 +838,14 @@
 
           <div class="glass-btn-row">
             <button id="toggleCamBtn" class="glass-btn btn-cam-glass">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="5 3 19 12 5 21 5 3"/>
               </svg>
               <span id="toggleCamText">Mulai Scan</span>
             </button>
 
             <button id="torchBtn" class="glass-btn btn-flash-glass">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
               </svg>
               <span id="torchText">Senter: OFF</span>
@@ -824,7 +855,7 @@
       </div>
 
       <button id="scanImageBtn" class="btn btn-gallery">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
           <circle cx="8.5" cy="8.5" r="1.5"/>
           <polyline points="21 15 16 10 5 21"/>
@@ -834,23 +865,25 @@
       <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
       <div id="fileReaderHidden" style="display: none;"></div>
 
-      <div class="manual-row">
-        <input id="manualInput" type="text" class="input-field" placeholder="Input manual kode ban (misal: 24443151)...">
-        <button id="manualSaveBtn" class="btn btn-save-manual">Simpan</button>
-      </div>
-    </section>
-
-    <section id="lastResultCard" class="card last-result-card">
-      <div class="card-header">
-        <div class="card-title" style="color: #15803d;">Hasil Scan Terakhir</div>
-        <span id="lastFormatBadge" class="format-tag">ITF</span>
-      </div>
-      <div class="last-code-box">
-        <div>
-          <div id="lastCodeText" class="last-code-text">-</div>
-          <div id="lastTimeText" class="last-meta">-</div>
+      <!-- Large Last Scan Result Box (Moved UP right below gallery button) -->
+      <div id="lastResultSection" class="last-result-section empty">
+        <div class="last-result-header">
+          <div class="last-result-title">Hasil Scan Terakhir</div>
+          <span id="lastFormatBadge" class="format-tag" style="display: none;">BARCODE</span>
         </div>
-        <button id="copyLastBtn" class="btn btn-copy-main">Salin Kode</button>
+        <div class="last-code-box">
+          <div>
+            <div id="lastCodeText" class="last-code-text">Belum ada hasil scan</div>
+            <div id="lastTimeText" class="last-meta" style="display: none;">-</div>
+          </div>
+          <button id="copyLastBtn" class="btn btn-copy-main">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Salin Kode
+          </button>
+        </div>
       </div>
     </section>
 
@@ -869,7 +902,7 @@
         <button id="clearAllBtn" class="btn btn-sm btn-danger-outline">Hapus Semua</button>
       </div>
 
-      <input id="searchInput" type="text" class="input-field search-bar" placeholder="Cari nomor barcode tersimpan...">
+      <input id="searchInput" type="text" class="input-field" placeholder="Cari nomor barcode tersimpan...">
 
       <div id="historyList" class="history-list">
         <div class="empty-state">Belum ada data barcode tersimpan.</div>
@@ -881,13 +914,13 @@
   <div id="permModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-icon">
-        <svg id="modalSvgIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
           <circle cx="12" cy="13" r="4"/>
         </svg>
       </div>
       <h3 id="modalTitle">Izinkan Akses Kamera</h3>
-      <p id="modalDesc">Aplikasi membutuhkan izin kamera belakang HP untuk memindai barcode ban dan mengaktifkan lampu senter (flash).</p>
+      <p id="modalDesc">Aplikasi membutuhkan izin kamera belakang HP untuk memindai barcode ban dan menyalakan lampu senter.</p>
       <div class="modal-actions">
         <button id="modalConfirmBtn" class="btn-modal-allow">Izinkan Kamera Sekarang</button>
         <button id="modalCancelBtn" class="btn-modal-cancel">Batal</button>
@@ -906,7 +939,7 @@
           description: "Barcode Scanner Ban Dunlop by Aufa R",
           start_url: window.location.href,
           display: "standalone",
-          background_color: "#f3f5f8",
+          background_color: "#f1f4f8",
           theme_color: "#ffffff",
           orientation: "portrait",
           icons: [
@@ -950,9 +983,7 @@
     const zoomBox = document.getElementById('zoomBox');
     const zoomSlider = document.getElementById('zoomSlider');
     const zoomValue = document.getElementById('zoomValue');
-    const manualInput = document.getElementById('manualInput');
-    const manualSaveBtn = document.getElementById('manualSaveBtn');
-    const lastResultCard = document.getElementById('lastResultCard');
+    const lastResultSection = document.getElementById('lastResultSection');
     const lastCodeText = document.getElementById('lastCodeText');
     const lastTimeText = document.getElementById('lastTimeText');
     const lastFormatBadge = document.getElementById('lastFormatBadge');
@@ -995,7 +1026,7 @@
       clearTimeout(toastEl._timer);
       toastEl._timer = setTimeout(() => {
         toastEl.classList.remove('show');
-      }, 2500);
+      }, 2600);
     }
 
     function playBeep() {
@@ -1005,12 +1036,12 @@
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(1080, ctx.currentTime);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.14);
+        osc.stop(ctx.currentTime + 0.15);
       } catch (e) {}
     }
 
@@ -1049,6 +1080,22 @@
       document.body.removeChild(ta);
     }
 
+    function setLastResultDisplay(entry) {
+      if (!entry) {
+        lastResultSection.classList.add('empty');
+        lastCodeText.textContent = 'Belum ada hasil scan';
+        lastTimeText.style.display = 'none';
+        lastFormatBadge.style.display = 'none';
+        return;
+      }
+      lastResultSection.classList.remove('empty');
+      lastCodeText.textContent = entry.code;
+      lastTimeText.style.display = 'block';
+      lastTimeText.textContent = `Tersimpan: ${entry.timestamp}`;
+      lastFormatBadge.style.display = 'inline-block';
+      lastFormatBadge.textContent = entry.format;
+    }
+
     function persistRecords() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       renderRecords();
@@ -1068,11 +1115,7 @@
 
       records.unshift(entry);
       persistRecords();
-
-      lastResultCard.style.display = 'block';
-      lastCodeText.textContent = entry.code;
-      lastTimeText.textContent = `Tersimpan: ${entry.timestamp}`;
-      lastFormatBadge.textContent = entry.format;
+      setLastResultDisplay(entry);
     }
 
     function escapeHtml(str) {
@@ -1090,6 +1133,12 @@
         : records;
 
       totalCountBadge.textContent = records.length;
+
+      if (records.length > 0 && lastResultSection.classList.contains('empty')) {
+        setLastResultDisplay(records[0]);
+      } else if (records.length === 0) {
+        setLastResultDisplay(null);
+      }
 
       if (filtered.length === 0) {
         historyList.innerHTML = `<div class="empty-state">${records.length === 0 ? 'Belum ada data barcode tersimpan.' : 'Kode tidak ditemukan.'}</div>`;
@@ -1125,6 +1174,9 @@
     window.deleteSingle = function(id) {
       records = records.filter((r) => r.id !== id);
       persistRecords();
+      if (records.length > 0) {
+        setLastResultDisplay(records[0]);
+      }
       showToast('Data dihapus');
     };
 
@@ -1136,7 +1188,7 @@
         modalConfirmBtn.textContent = 'Izinkan & Nyalakan Senter';
       } else if (mode === 'denied') {
         modalTitle.textContent = 'Izin Kamera Diblokir Browser';
-        modalDesc.textContent = 'Ketuk ikon gembok / pengaturan di samping alamat website (infantrie111.github.io) di atas, aktifkan izin Kamera, lalu tekan tombol di bawah.';
+        modalDesc.textContent = 'Ketuk ikon gembok / pengaturan di samping alamat website di atas, aktifkan izin Kamera, lalu tekan tombol di bawah.';
         modalConfirmBtn.textContent = 'Coba Izinkan Lagi';
       } else {
         modalTitle.textContent = 'Izinkan Kamera & Senter';
@@ -1207,8 +1259,8 @@
             fps: 15,
             qrbox: (viewfinderWidth, viewfinderHeight) => {
               return {
-                width: Math.floor(viewfinderWidth * 0.74),
-                height: Math.floor(viewfinderHeight * 0.46)
+                width: Math.floor(viewfinderWidth * 0.78),
+                height: Math.floor(viewfinderHeight * 0.52)
               };
             }
           },
@@ -1225,9 +1277,9 @@
               : 'BARCODE';
 
             playBeep();
-            if (navigator.vibrate) navigator.vibrate(90);
+            if (navigator.vibrate) navigator.vibrate(100);
             addRecord(decodedText, fmt);
-            showToast(`Scan berhasil: ${decodedText}`);
+            showToast(`Berhasil Scan: ${decodedText}`);
           },
           () => {}
         );
@@ -1257,7 +1309,7 @@
         hudOverlay.classList.remove('active');
         camStatusBadge.textContent = 'Error';
         camStatusBadge.classList.remove('live');
-        showToast('Gagal membuka kamera. Coba tutup aplikasi kamera lain.');
+        showToast('Gagal membuka kamera. Tutup aplikasi kamera lain.');
       }
     }
 
@@ -1315,7 +1367,6 @@
     async function setTorchState(state) {
       let applied = false;
 
-      // Method 1: Native MediaStreamTrack constraints (most reliable on Android Chrome)
       try {
         const track = getActiveVideoTrack();
         if (track) {
@@ -1324,7 +1375,6 @@
         }
       } catch (e) {}
 
-      // Method 2: html5-qrcode torchFeature fallback
       if (!applied && html5QrCode) {
         const caps = html5QrCode.getRunningTrackCameraCapabilities();
         const torch = caps.torchFeature();
@@ -1437,7 +1487,7 @@
           ? result.result.format.formatName
           : 'BARCODE';
         playBeep();
-        if (navigator.vibrate) navigator.vibrate(90);
+        if (navigator.vibrate) navigator.vibrate(100);
         addRecord(result.decodedText, fmt);
         showToast(`Berhasil dibaca: ${result.decodedText}`);
         fileScanner.clear();
@@ -1464,22 +1514,8 @@
       }
     });
 
-    manualSaveBtn.addEventListener('click', () => {
-      const val = manualInput.value.trim();
-      if (!val) {
-        showToast('Ketik kode terlebih dahulu');
-        return;
-      }
-      addRecord(val, 'MANUAL');
-      manualInput.value = '';
-      showToast(`Tersimpan: ${val}`);
-    });
-
-    manualInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') manualSaveBtn.click();
-    });
-
     copyLastBtn.addEventListener('click', () => {
+      if (lastResultSection.classList.contains('empty')) return;
       copyText(lastCodeText.textContent, `Tersalin: ${lastCodeText.textContent}`);
     });
 
@@ -1525,7 +1561,6 @@
       if (records.length === 0) return;
       if (confirm('Hapus semua riwayat scan yang tersimpan?')) {
         records = [];
-        lastResultCard.style.display = 'none';
         persistRecords();
         showToast('Semua data dibersihkan');
       }
